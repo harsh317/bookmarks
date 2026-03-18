@@ -1,0 +1,23 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bookmarks{% endblock %}</title>
+
+    <!-- Tailwind CSS via CDN — zero build step, works great for tutorials and MVPs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- HTMX 2.0 — the whole point of this tutorial -->
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"></script>
+
+    <!-- Custom styles for things Tailwind doesn't cover cleanly -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-900">
+
+    {% block content %}{% endblock %}
+
+</body>
+</html>

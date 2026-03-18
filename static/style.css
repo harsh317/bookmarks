@@ -1,0 +1,30 @@
+/* static/style.css */
+
+/*
+    HTMX automatically adds the .htmx-request class to elements
+    while their request is in progress. We use this to show a
+    subtle loading state on the bookmark list during search.
+*/
+#bookmark-list.htmx-request {
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+}
+
+/*
+    Smooth fade-in for new bookmark cards added by HTMX.
+    The animation runs once when the element appears in the DOM.
+*/
+#bookmark-list > div > div {
+    animation: fadeSlideIn 0.2s ease-out;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

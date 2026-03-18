@@ -1,0 +1,117 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Bookmarks{% endblock %}
+
+{% block content %}
+
+<!-- ── Top Navigation Bar ──────────────────────────────────────────────────── -->
+<nav class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+        <span class="text-xl">🔖</span>
+        <span class="font-semibold text-gray-900">Bookmarks</span>
+    </div>
+
+    <!-- User info + logout -->
+    <div class="flex items-center gap-3">
+        {% if user.picture %}
+        <!-- Profile picture from Auth0 (populated when user logs in via Google/GitHub) -->
+        <img
+            src="{{ user.picture }}"
+            alt="{{ user.name }}"
+            class="w-8 h-8 rounded-full"
+        />
+        {% endif %}
+        <span class="text-sm text-gray-600 hidden sm:block">{{ user.name }}</span>
+        <a
+            href="/auth/logout"
+            class="text-sm text-gray-400 hover:text-red-500 transition-colors"
+        >
+            Sign out
+        </a>
+    </div>
+</nav>
+
+<!-- ── Main Content ─────────────────────────────────────────────────────────── -->
+<main class="max-w-2xl mx-auto px-4 py-8">
+
+    <!-- ── Add Bookmark Form ───────────────────────────────────────────────── -->
+    <!--
+        hx-post="/bookmarks"       → POST to create a bookmark on submit
+        hx-target="#bookmark-list" → Update the bookmark list with the response
+        hx-swap="innerHTML"        → Replace list contents with new HTML
+        hx-on::after-request       → HTMX 2.0 syntax (replaces deprecated hx-on)
+                                     Clears the form after a successful request
+    -->
+    <form
+        hx-post="/bookmarks"
+        hx-target="#bookmark-list"
+        hx-swap="innerHTML"
+        hx-on::after-request="if(event.detail.successful) this.reset()"
+        class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6"
+    >
+        <h2 class="font-semibold text-gray-900 mb-4">Save a bookmark</h2>
+
+        <div class="space-y-3">
+            <input
+                type="url"
+                name="url"
+                required
+                placeholder="https://example.com"
+                class="w-full px-4 py-2.5 rounded-lg border border-gray-200
+                       focus:outline-none focus:ring-2 focus:ring-indigo-300 text-sm"
+            />
+            <input
+                type="text"
+                name="title"
+                required
+                placeholder="Title"
+                class="w-full px-4 py-2.5 rounded-lg border border-gray-200
+                       focus:outline-none focus:ring-2 focus:ring-indigo-300 text-sm"
+            />
+            <input
+                type="text"
+                name="tags"
+                placeholder="Tags (comma separated: python, tools, design)"
+                class="w-full px-4 py-2.5 rounded-lg border border-gray-200
+                       focus:outline-none focus:ring-2 focus:ring-indigo-300 text-sm"
+            />
+        </div>
+
+        <button
+            type="submit"
+            class="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white
+                   font-semibold py-2.5 rounded-lg text-sm transition-colors"
+        >
+            Save bookmark
+        </button>
+    </form>
+
+    <!-- ── Search Box ──────────────────────────────────────────────────────── -->
+    <div class="mb-4">
+        <input
+            type="search"
+            name="q"
+            placeholder="Search by title or tag..."
+            hx-get="/bookmarks/search"
+            hx-trigger="keyup changed delay:300ms"
+            hx-target="#bookmark-list"
+            hx-swap="innerHTML"
+            class="w-full px-4 py-2.5 rounded-lg border border-gray-200
+                   focus:outline-none focus:ring-2 focus:ring-indigo-300 text-sm bg-white"
+        />
+    </div>
+
+    <!-- ── Bookmark List ───────────────────────────────────────────────────── -->
+    <!--
+        This div is the swap target for both the search and the add form.
+        On first page load, it's populated by the server directly (Jinja2 include).
+        After that, HTMX updates its innerHTML on every interaction.
+    -->
+    <div id="bookmark-list">
+        {% include "partials/bookmark_list.html" %}
+    </div>
+
+</main>
+
+{% endblock %}

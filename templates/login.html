@@ -1,0 +1,39 @@
+<!-- templates/login.html -->
+{% extends "base.html" %}
+
+{% block title %}Sign In — Bookmarks{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 w-full max-w-md text-center">
+
+        <!-- Logo/icon -->
+        <div class="text-5xl mb-4">🔖</div>
+
+        <h1 class="text-2xl font-bold text-gray-900 mb-2">Bookmark Manager</h1>
+        <p class="text-gray-500 mb-8 text-sm leading-relaxed">
+            Save the links you actually want to read.<br>
+            Not the ones you'll forget about in 30 seconds.
+        </p>
+
+        <!--
+            This is a plain anchor tag, not a form.
+            Clicking it sends the user to /auth/login
+            FastAPI redirects them to Auth0's login page
+            Auth0 redirects back to /auth/callback after login
+            Which sets the session and sends them to /dashboard
+        -->
+        <a
+            href="/auth/login"
+            class="inline-block w-full bg-indigo-600 hover:bg-indigo-700 text-white
+                   font-semibold py-3 px-6 rounded-xl transition-colors duration-200"
+        >
+            Sign in to continue
+        </a>
+
+        <p class="text-xs text-gray-400 mt-6">
+            Authentication powered by Auth0. We never see your password.
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!-- templates/partials/bookmark_list.html -->
+
+{% if bookmarks %}
+    <div class="space-y-3">
+        {% for bookmark in bookmarks %}
+            {% include "partials/bookmark_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <!-- Empty state — shown when there are no bookmarks or no search results -->
+    <div class="text-center py-16 text-gray-400">
+        <div class="text-4xl mb-3">📭</div>
+        <p class="text-sm">
+            {% if query %}
+                No bookmarks matching "{{ query }}"
+            {% else %}
+                No bookmarks yet. Save something worth reading.
+            {% endif %}
+        </p>
+    </div>
+{% endif %}

@@ -1,0 +1,69 @@
+<!-- templates/partials/bookmark_card.html -->
+
+<!--
+    Each card has a unique id="bookmark-{id}" so HTMX can target it precisely
+    for the delete swap.
+-->
+<div
+    id="bookmark-{{ bookmark.id }}"
+    class="bg-white rounded-xl border border-gray-100 shadow-sm p-4
+           flex items-start gap-3 group"
+>
+    <!-- Favicon from Google's favicon service — free, no API key needed -->
+    <img
+        src="https://www.google.com/s2/favicons?domain={{ bookmark.url }}&sz=32"
+        alt=""
+        class="w-5 h-5 mt-0.5 rounded flex-shrink-0"
+        onerror="this.style.display='none'"    <!--Hide if favicon fails to load -->
+    />
+
+    <!-- Bookmark content -->
+    <div class="flex-1 min-w-0">
+        <a
+            href="{{ bookmark.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-gray-900 hover:text-indigo-600 transition-colors
+                   text-sm leading-snug block truncate"
+        >
+            {{ bookmark.title }}
+        </a>
+
+        <p class="text-xs text-gray-400 truncate mt-0.5">
+            {{ bookmark.url }}
+        </p>
+
+        <!-- Tags — only shown if the bookmark has tags -->
+        {% if bookmark.tags %}
+        <div class="flex flex-wrap gap-1 mt-2">
+            {% for tag in bookmark.tags.split(',') %}
+                {% if tag.strip() %}
+                <span class="text-xs bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full">
+                    {{ tag.strip() }}
+                </span>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Delete button -->
+    <!--
+        hx-delete="/bookmarks/{id}"    → Send DELETE to this URL on click
+        hx-target="#bookmark-{id}"    → Target this entire card div
+        hx-swap="outerHTML"           → Replace the ENTIRE div (including itself)
+                                        with the server's response (empty string = gone)
+        hx-confirm                    → Browser's native confirm dialog before deleting
+    -->
+    <button
+        hx-delete="/bookmarks/{{ bookmark.id }}"
+        hx-target="#bookmark-{{ bookmark.id }}"
+        hx-swap="outerHTML"
+        hx-confirm="Delete this bookmark?"
+        class="text-gray-300 hover:text-red-400 transition-colors opacity-0
+               group-hover:opacity-100 flex-shrink-0 text-lg leading-none"
+        title="Delete bookmark"
+    >
+        ×
+    </button>
+</div>
